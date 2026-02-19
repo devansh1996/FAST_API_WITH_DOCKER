@@ -24,6 +24,6 @@ class Sms(BaseModel):
 def prediction(data:Sms):
     x=vectorizer.transform([data.txt])
     pred = model.predict(x.toarray())[0]
-    return {'text':data.txt, 'prediction':int(pred)}
+    return {'text':data.txt, 'prediction':bool(pred)}
 
 
